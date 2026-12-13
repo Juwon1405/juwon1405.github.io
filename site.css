@@ -62,7 +62,6 @@ header, nav, .brand, .actions, .actions a, .location, .category, footer, footer 
 }
 header {gap: clamp(1.2rem, 3vw, 3rem); padding-block: 1.65rem; color: var(--ink)}
 .brand {gap: .75rem; font-weight: 800; font-size: 1.23rem; letter-spacing: -.045em; margin-right: auto}
-.brand img, .missing img {border-radius: 50%}
 nav {gap: clamp(1.25rem, 3vw, 2.7rem); font-weight: 650; font-size: .95rem}
 nav a {padding-block: .5rem}
 #theme {
