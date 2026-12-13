@@ -47,6 +47,57 @@ function enableLens() {
   field.addEventListener("pointercancel", reset);
 }
 
+function enableResourceSearch() {
+  const filter = document.querySelector(".filter");
+  const lookup = document.getElementById("lookup");
+  const clear = document.getElementById("clear");
+  const status = document.querySelector(".matches");
+  const groups = Array.from(document.querySelectorAll(".topic"), (group) => ({
+    group,
+    items: Array.from(group.querySelectorAll("li"), (item) => ({
+      item,
+      terms: [group.querySelector("h3").textContent, item.textContent, item.dataset.keywords]
+        .join(" ").toLowerCase(),
+    })),
+  }));
+  function update() {
+    const words = lookup.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { group, items } of groups) {
+      let visible = 0;
+      for (const { item, terms } of items) {
+        item.hidden = !words.every((word) => terms.includes(word));
+        if (!item.hidden) visible++;
+      }
+      group.hidden = visible === 0;
+      count += visible;
+    }
+    clear.hidden = !lookup.value;
+    status.textContent = !words.length ? "" : count
+      ? count + (count === 1 ? " resource" : " resources")
+      : "No matches. Try a platform or tool such as Windows, Linux or Sigma.";
+  }
+  function reset() {
+    lookup.value = "";
+    update();
+  }
+  filter.hidden = false;
+  lookup.addEventListener("input", update);
+  clear.addEventListener("click", () => {
+    reset();
+    lookup.focus();
+  });
+  window.addEventListener("hashchange", () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches(".topic") && lookup.value) {
+      reset();
+      target.scrollIntoView();
+    }
+  });
+  window.addEventListener("pageshow", update);
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("theme");
   button.hidden = false;
@@ -72,5 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(showTime, 10000);
   openSection();
   window.addEventListener("hashchange", openSection);
+  enableResourceSearch();
   enableLens();
 });

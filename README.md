@@ -10,10 +10,12 @@ Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` an
 
 ## Content and design
 
-- Edit the writing, project links and background in `index.html`.
+- Edit the resource directory, projects, writing and experience in `index.html`. Each resource links
+  to its original source. Add search terms to `data-keywords` and keep the topic IDs stable for links
+  from the GitHub profile. The full directory works without JavaScript.
 
 - `site.css` defines the responsive layout and two themes. `site.js` handles theme selection, the
-  Tokyo clock, section links and the magnifier.
+  Tokyo clock, resource search, section links and the magnifier.
 
 - The fingerprint in `assets/print.svg` is a synthetic illustration. The social preview is
   `assets/juwon-bang.png`.

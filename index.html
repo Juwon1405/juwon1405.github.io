@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Juwon Bang | Digital forensics and incident response</title>
-  <meta name="description" content="Juwon Bang, a senior DFIR specialist in Tokyo. Explore forensic case studies, a book on packet analysis and open-source tools for investigating security incidents.">
+  <meta name="description" content="Explore field notes, forensic tools and hands-on labs curated by Juwon Bang, a senior DFIR specialist in Tokyo.">
   <meta name="author" content="Juwon Bang">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Juwon Bang | Digital forensics and incident response">
-  <meta property="og:description" content="Forensic case studies, packet analysis and open-source investigation tools from Tokyo.">
+  <meta property="og:description" content="Field guides, open-source tools and lab cases for digital forensics and incident response.">
   <meta property="og:url" content="https://juwon1405.github.io/">
   <meta property="og:image" content="https://juwon1405.github.io/assets/juwon-bang.png">
   <meta property="og:image:width" content="1200">
@@ -39,11 +39,16 @@
   <header class="wrap">
     <a class="brand" href="#top" aria-label="Juwon Bang home"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Juwon Bang</span></a>
     <nav aria-label="Main">
-      <a href="#writing">Writing</a>
+      <a href="#resources">Resources</a>
       <a href="#systems">Projects</a>
+      <a href="#writing">Writing</a>
       <a href="#proof">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="github" href="https://github.com/Juwon1405" aria-label="GitHub profile of Juwon Bang">
+      <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+      <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+    </a>
     <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
       <svg class="icon light" aria-hidden="true"><use href="#moon"/></svg>
       <svg class="icon dark" aria-hidden="true"><use href="#sun"/></svg>
@@ -53,12 +58,11 @@
     <div class="hero wrap">
       <div class="intro">
         <p class="location"><svg class="icon" aria-hidden="true"><use href="#location"/></svg>Tokyo, Japan <span id="clock"></span></p>
-        <h1>Juwon Bang</h1>
-        <p class="discipline">Digital forensics &amp; incident response</p>
-        <p class="lead">I investigate security incidents, design detections and build open-source tools that help analysts trace findings back to the evidence.</p>
+        <h1>Digital forensics &amp;<br> incident response</h1>
+        <p class="lead">I investigate security incidents and build open-source tools. Here are my field notes, lab cases and picks for analyzing logs and timelines.</p>
         <div class="actions">
-          <a class="primary" href="#writing">Read my work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="github" href="https://github.com/Juwon1405"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="primary" href="#resources">Browse resources <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="jump" href="#systems">My projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
       <div class="figure" aria-hidden="true">
@@ -69,34 +73,195 @@
         </div>
       </div>
     </div>
-    <section id="writing" class="paper">
+    <section id="resources" class="paper">
       <div class="wrap">
-        <h2>Selected writing</h2>
-        <div class="stories">
-          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/case-ip-kvm.md">
-            <div class="category">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5l3 3h10v12H3zM3 11h9"/><circle cx="16.5" cy="14" r="3.5"/><path d="m19 16.5 3.5 3.5"/></svg>Case study
-              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-            </div>
-            <h3>What happened before the login?</h3>
-            <p>In a Windows lab case, a USB device appeared minutes before a sign-in. That detail changed the investigation.</p>
-          </a>
-          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/threat-model.md">
-            <div class="category">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.4 5 9.4 8.5 11 3.5-1.6 8.5-5.6 8.5-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>Engineering note
-              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-            </div>
-            <h3>What does read-only actually protect?</h3>
-            <p>Where a forensic agent's permissions end, what its audit log can prove and which risks remain.</p>
-          </a>
-          <a href="https://www.yes24.com/Product/Goods/83538369">
-            <div class="category">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Book in Korean
-              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-            </div>
-            <h3>Network Attack Packet Analysis for Security Practitioners</h3>
-            <p>I co-authored this guide to analyzing network traffic, from web attacks to DDoS. Freelec, 2019.</p>
-          </a>
+        <div class="directory-title">
+          <div>
+            <h2>Field guides &amp; tools</h2>
+            <p>Notes from <a href="https://github.com/Juwon1405/GitNote/tree/main/Resources">GitNote</a> and tools from my <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/awesome-stars.md">reading list</a>.</p>
+          </div>
+          <div class="filter" role="search" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="lookup" placeholder="Search guides and tools" aria-label="Search guides and tools" aria-controls="library" autocomplete="off" spellcheck="false">
+            <button type="button" id="clear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+        </div>
+        <div class="matches" role="status"></div>
+        <div class="library" id="library">
+          <article id="windows" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="23" rx="3"/><path d="M15 35h10M20 29v6M4 23h32"/><path class="detail" d="M9 16h4l2-4 4 7 3-5 2 2h6"/></svg>
+              <a href="#windows">Windows</a>
+            </h3>
+            <ul>
+              <li data-keywords="evtx audit policy login events 4624 logs triage">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20evtx-threat-hunting-2026.md">
+                  <strong>Windows event logs <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Choose event IDs for sign-ins and process creation.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="MFT NTFS file metadata timestomp">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20mft-timestomp-detection.md">
+                  <strong>NTFS timestamps <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Compare two sets of timestamps in an MFT record.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="EVTX Sigma timeline threat hunting windows">
+                <a href="https://github.com/Yamato-Security/hayabusa">
+                  <strong>Hayabusa <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Turn Windows event logs into a timeline.</span>
+                  <small>Yamato Security</small>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article id="unix" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="30" rx="4"/><path d="M3 13h34M9 9h.1m4 0h.1m4 0h.1"/><path class="detail" d="m10 19 5 5-5 5m10-1h8"/></svg>
+              <a href="#unix">macOS &amp; Linux</a>
+            </h3>
+            <ul>
+              <li data-keywords="apple logarchive predicates macos OS X unified logs">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20macos-unified-log-triage.md">
+                  <strong>macOS Unified Log <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Search a live Mac or a saved log archive.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="linux journald auditd ssh bash logs">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20linux-dfir-triage-2026.md">
+                  <strong>Linux triage <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Compare auditd events with the system journal.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="macos apple ios forensics artifacts parse disk">
+                <a href="https://github.com/ydkhatri/mac_apt">
+                  <strong>mac_apt <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Extract artifacts from a Mac disk image.</span>
+                  <small>ydkhatri</small>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article id="identity" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 28H9a7 7 0 0 1-1-14 11 11 0 0 1 21 1 6.6 6.6 0 1 1 1 13h-2"/><circle class="detail" cx="20" cy="21" r="4.2"/><path class="detail" d="M12 34c0-9 16-9 16 0Z"/></svg>
+              <a href="#identity">Cloud &amp; identity</a>
+            </h3>
+            <ul>
+              <li data-keywords="cloud AWS Athena Microsoft Entra ID Azure KQL IAM cloudtrail">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20cloud-dfir-aws-entra.md">
+                  <strong>AWS &amp; Entra ID <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Query CloudTrail and Entra sign-in logs.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="identity AD Azure Entra KQL Sigma playbook">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BPlaybook%5D%20identity-attacks-detection.md">
+                  <strong>Identity detections <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Find detection examples for Active Directory and Entra ID.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="Windows logon login account graph events 4624">
+                <a href="https://github.com/JPCERTCC/LogonTracer">
+                  <strong>LogonTracer <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>See which accounts signed in to which hosts.</span>
+                  <small>JPCERT/CC</small>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article id="timelines" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 14V9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v5M5 26v5a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-5"/><path class="detail" d="M2 20h8l3-6 5 13 5-16 4 9h11"/></svg>
+              <a href="#timelines">Memory &amp; timelines</a>
+            </h3>
+            <ul>
+              <li data-keywords="Volatility RAM process Windows Linux macOS">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BCheatsheet%5D%20memory-forensics-vol3.md">
+                  <strong>Memory triage <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Select Volatility 3 plugins for a memory image.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+              <li data-keywords="collaborative timeline events logs">
+                <a href="https://github.com/google/timesketch">
+                  <strong>Timesketch <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Annotate a forensic timeline with other analysts.</span>
+                  <small>Google</small>
+                </a>
+              </li>
+              <li data-keywords="browser chrome chromium firefox history timeline">
+                <a href="https://github.com/RyanDFIR/hindsight">
+                  <strong>Hindsight <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Reconstruct browser activity from a profile.</span>
+                  <small>RyanDFIR</small>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article id="detection" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 14a14 14 0 1 1-6-6M28 18a8 8 0 1 1-6-6"/><circle cx="20" cy="20" r="2"/><path class="detail" d="M20 20 36 4m-8 8h6m-6 0V6"/></svg>
+              <a href="#detection">Detection rules</a>
+            </h3>
+            <ul>
+              <li data-keywords="rules logs detection windows linux">
+                <a href="https://github.com/SigmaHQ/sigma">
+                  <strong>Sigma rule library <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Look up a rule by log source and inspect its conditions.</span>
+                  <small>SigmaHQ</small>
+                </a>
+              </li>
+              <li data-keywords="case study SOC detection">
+                <a href="https://github.com/The-DFIR-Report/Sigma-Rules">
+                  <strong>Rules from investigations <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>See how incident reports translate into Sigma rules.</span>
+                  <small>The DFIR Report</small>
+                </a>
+              </li>
+              <li data-keywords="offline EVTX Auditd Sysmon Linux Sigma">
+                <a href="https://github.com/wagga40/Zircolite">
+                  <strong>Zircolite <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Run Sigma rules against saved event logs.</span>
+                  <small>wagga40</small>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article id="learning" class="topic">
+            <h3>
+              <svg class="topic-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10C16 6 10 5 3 7v24c6-2 12-1 17 3 5-4 11-5 17-3V7c-7-2-13-1-17 3Zm0 0v24"/><path class="detail" d="M8 14q4-1 7 1m-7 5q4-1 7 1m10-6q3-2 7-1m-7 7q3-2 7-1"/></svg>
+              <a href="#learning">Labs &amp; reading</a>
+            </h3>
+            <ul>
+              <li data-keywords="Korean lab Claude Code WSL macOS security practice exercises 한국어 클로드 핸드북">
+                <a href="https://github.com/Juwon1405/claude-code-security-handbook">
+                  <strong>Claude Code handbook labs <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Practice log analysis with synthetic data. Instructions in Korean.</span>
+                  <small>Handbook</small>
+                </a>
+              </li>
+              <li data-keywords="training practice PWF Windows lab">
+                <a href="https://github.com/bluecapesecurity/PWF">
+                  <strong>Windows forensics lab <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Practice collecting and analyzing Windows evidence.</span>
+                  <small>Blue Cape Security</small>
+                </a>
+              </li>
+              <li data-keywords="reading research reports training 2026 blogs course podcast book">
+                <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/%5BResources%5D%20dfir-2026-essential-reading.md">
+                  <strong>DFIR reading list <svg class="icon" aria-hidden="true"><use href="#external"/></svg></strong>
+                  <span>Browse incident reports, books and courses.</span>
+                  <small>GitNote</small>
+                </a>
+              </li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -105,22 +270,33 @@
       <article id="agentic-dfir">
         <div class="project-copy">
           <h3>Agentic-DFIR</h3>
-          <p>I built a forensic agent that reads evidence through a set of typed, read-only tools. Each finding points to the calls that produced it, so another analyst can retrace the investigation.</p>
+          <p>I built a forensic agent that examines evidence through read-only tools. Each finding links to the checks behind it, so another analyst can retrace the work.</p>
+          <p>In this Windows lab, a remote access device appeared before sign-in. The timestamps establish the order of events, but who was at the keyboard?</p>
           <div class="actions">
-            <a href="https://github.com/Juwon1405/agentic-dfir">View on GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/Juwon1405/agentic-dfir">Source code <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
             <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/architecture.md">Architecture <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-        <a class="example" href="https://github.com/Juwon1405/agentic-dfir/blob/main/examples/out/ref-01/report.json">
-          <span class="example-title">Sample report <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
-          <p class="finding">Finding F-013</p>
-          <strong>An IP-KVM device connected about three minutes before the operator signed in.</strong>
-          <span class="trail">Audit IDs <code>e4f5009a</code> <code>9ec86afe</code></span>
-        </a>
+        <div class="example">
+          <div class="example-title">
+            <span>Windows lab</span>
+            <span>15 Mar 2026 (UTC)</span>
+          </div>
+          <ol>
+            <li><time datetime="2026-03-15T14:19:47.612Z">14:19:47.612</time><strong>IP-KVM connected</strong></li>
+            <li><time datetime="2026-03-15T14:22:00.341Z">14:22:00.341</time><strong>Console sign-in</strong></li>
+          </ol>
+          <div class="evidence">
+            <a href="https://github.com/Juwon1405/agentic-dfir/blob/a17e90b8a3c5ab5431f0da9f354f315082257f99/examples/case-studies/self-evaluation/case-01/evidence_root/event-logs/unified_events.jsonl#L2-L3">Event log <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/Juwon1405/agentic-dfir/blob/a17e90b8a3c5ab5431f0da9f354f315082257f99/examples/out/ref-01/report.json#L28-L36">Finding F-013 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/Juwon1405/agentic-dfir/blob/a17e90b8a3c5ab5431f0da9f354f315082257f99/examples/out/ref-01/audit.jsonl#L2-L3">Audit trail <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
       </article>
       <div class="related" id="security-work">
-        <a href="https://github.com/Juwon1405/agentic-dfir-collector-adapter"><strong>Collector adapter</strong><span>Prepares Velociraptor collections for Agentic-DFIR.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/awesome-stars.md"><strong>GitNote</strong><span>My reading list of security tools and research, organized by topic.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Juwon1405/agentic-dfir-collector-adapter"><strong>Collector adapter</strong><span>Converts Velociraptor offline collections into the layout Agentic-DFIR reads.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Juwon1405/GitNote"><strong>GitNote</strong><span>My investigation notes, detection playbooks and annotated reading lists.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Juwon1405/claude-code-security-handbook"><strong>Claude Code handbook</strong><span>Synthetic logs and exercises for my Korean security analysis handbook.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <details>
         <summary>Archived research and tools</summary>
@@ -131,21 +307,91 @@
         </ul>
       </details>
     </section>
-    <section id="proof" class="paper">
+    <section id="writing" class="paper">
+      <div class="wrap">
+        <h2>Selected writing</h2>
+        <div class="stories">
+          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/case-ip-kvm.md">
+            <svg class="vignette" aria-hidden="true" viewBox="0 0 300 100">
+              <g>
+                <path d="M0 58h94l5-6 6 11 8-20 7 15h46m-33-25h10m-5-5v10M207 70h95" class="faint"/>
+                <g transform="translate(154 50) rotate(-29)">
+                  <path d="M-170 0H-40" stroke-width="12"/>
+                  <path d="M-170 0H-40" class="solid" stroke-width="7"/>
+                  <path d="M25-16h42v32H25z" class="solid"/>
+                  <path d="M53-10h6v6h-6zm0 14h6v6h-6z" class="blue"/>
+                  <rect x="-55" y="-11" width="24" height="22" rx="4" class="solid"/>
+                  <rect x="-37" y="-23" width="72" height="46" rx="9" class="tint"/>
+                  <path d="M-47-7V7m5-14V7M-16 0h29m-20 0 6-8h6M-4 0l6 8h5"/>
+                  <circle cx="-16" r="3" class="blue"/><path d="m12-3 5 3-5 3Zm-6 9h4v4H6z" class="blue"/>
+                </g>
+                <path d="M223 25h12m-6-6v12m5 0 15 15h53" class="marker"/>
+              </g>
+            </svg>
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5l3 3h10v12H3zM3 11h9"/><circle cx="16.5" cy="14" r="3.5"/><path d="m19 16.5 3.5 3.5"/></svg>Case study
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>Who was at the keyboard?</h3>
+            <p>How I compared USB history with Windows sign-ins to investigate a remote access device in a lab.</p>
+          </a>
+          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/threat-model.md">
+            <svg class="vignette" aria-hidden="true" viewBox="0 0 300 100">
+              <g>
+                <path d="m18 18 131 67L281 18M18 82l131-66 132 66" class="faint"/>
+                <path d="m82 61 68-29 68 29-68 29Z" class="solid"/>
+                <path d="m82 49 68-29 68 29-68 29Z" class="tint"/>
+                <path d="m82 37 68-29 68 29-68 29Z" class="solid"/>
+                <path d="M101 37h-66m164 0h66m-160 0q45-44 90 0-45 44-90 0Z"/>
+                <circle cx="150" cy="37" r="14" class="tint"/>
+                <circle cx="150" cy="37" r="5" class="blue"/>
+                <path d="M31 33v8m-6-4h12m226 0h12m-6-5v10" class="marker"/>
+              </g>
+            </svg>
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.4 5 9.4 8.5 11 3.5-1.6 8.5-5.6 8.5-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>Engineering note
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>The limits of read-only access</h3>
+            <p>A forensic agent can leave the evidence untouched and still draw the wrong conclusion. What can its audit log tell us?</p>
+          </a>
+          <a href="https://www.yes24.com/Product/Goods/83538369">
+            <svg class="vignette" aria-hidden="true" viewBox="0 0 300 100">
+              <g>
+                <path d="M-6 28h71l13 13h157l14-13h60M0 47h57l9 9h164l15-15h63M8 67h56m175-8h68" class="faint"/>
+                <path d="M0 36h58l9 9h172l12-12h50"/>
+                <path d="M82 23q33-6 68 10 34-16 68-10v57q-28-7-68 10-40-17-68-10Z" class="tint"/>
+                <path d="M91 12q34 0 59 15 25-15 59-15v60q-36-2-59 13-23-15-59-13Zm59 15v58" class="solid"/>
+                <path d="M103 28q16 0 34 8m-34 2q16 0 34 8m-34 2q16 0 34 8m-34 2 16 2M161 36q14-7 36-8m-36 37q14-7 36-8"/>
+                <path d="m162 53 7-2 4-10 6 14 5-11 11-3M57 45h-7m215-12h-7" class="marker"/>
+              </g>
+            </svg>
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Book in Korean
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>Network Attack Packet Analysis for Security Practitioners</h3>
+            <p>I co-authored this guide to reading packet captures from web attacks and DDoS incidents. Freelec, 2019.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="proof">
       <div class="wrap">
         <h2>About me</h2>
+        <p class="bio">I started in packet analysis in 2012. After leading incident response in banking, I now investigate security incidents and design detections in Tokyo.</p>
         <div class="about">
           <div>
             <h3>Experience</h3>
             <dl>
-              <dt>Now</dt><dd><p><strong>Senior DFIR specialist</strong><br>Incident response and detection engineering in Tokyo.</p></dd>
+              <dt>Now</dt><dd><p><strong>Senior DFIR specialist</strong><br>Digital forensics and detection engineering in Tokyo.</p></dd>
               <dt>2018–2022</dt><dd><p><strong>Incident response lead</strong><br>Network forensics and DDoS defense in banking.</p></dd>
               <dt>2016–2018</dt><dd><p><strong>Infrastructure security</strong><br>Cloud security, monitoring and event correlation.</p></dd>
               <dt>2012–2016</dt><dd><p><strong>Security operations</strong><br>Packet analysis and security engineering.</p></dd>
             </dl>
           </div>
           <div>
-            <h3>Patent application and recognition</h3>
+            <h3>Patent application &amp; awards</h3>
             <dl>
               <dt>2018</dt><dd>Patent application for <em>Security Event Correlation Analysis Apparatus</em>.</dd>
               <dt>2017</dt><dd>Gold Prize at the Korea Open Source Software Developer Contest and fourth place at the CCE National Cyber Defense Competition.</dd>
@@ -169,7 +415,7 @@
     </section>
     <section id="contact" class="wrap">
       <h2>Get in touch</h2>
-      <p>Interested in forensic research, open-source tools or exchanging notes on incident response?</p>
+      <p>Have a question about a case study or a tool to recommend? I’d be glad to hear from you.</p>
       <div class="actions">
         <a href="mailto:juwon1405.jp@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>juwon1405.jp@gmail.com</a>
         <a href="https://linkedin.com/in/juwon-bang-194b53252">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>

@@ -8,6 +8,7 @@
 :root {
   color-scheme: light;
   --sky: #f6f9ff;
+  --accent: #df5025;
   --paper: #fff;
   --ink: #0b1b38;
   --text: #41506a;
@@ -21,6 +22,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --sky: #0d1729;
+  --accent: #ffa181;
   --paper: #111e34;
   --ink: #f4f8ff;
   --text: #bfcee7;
@@ -42,7 +44,8 @@ body {
 a {color: inherit; text-decoration: none}
 a:hover, summary:hover {color: var(--blue)}
 :focus-visible {outline: 3px solid var(--blue); outline-offset: 5px}
-[hidden], .symbols {display: none}
+[hidden] {display: none !important}
+.symbols {display: none}
 .skip {position: absolute; left: 1rem; top: -10rem; z-index: 1; padding: .75rem; background: var(--paper)}
 .skip:focus {top: 1rem}
 .icon {
@@ -56,13 +59,13 @@ a:hover, summary:hover {color: var(--blue)}
   stroke-linejoin: round;
 }
 .wrap {width: min(86%, 1152px); margin-inline: auto}
-header, nav, .brand, .actions, .actions a, .location, .category, footer, footer a, .example-title, .trail {
+header, nav, .brand, .actions, .actions a, .location, .category, footer, footer a, .example-title {
   display: flex;
   align-items: center;
 }
-header {gap: clamp(1.2rem, 3vw, 3rem); padding-block: 1.65rem; color: var(--ink)}
+header {gap: 1rem; padding-block: 1.4rem; color: var(--ink)}
 .brand {gap: .75rem; font-weight: 800; font-size: 1.23rem; letter-spacing: -.045em; margin-right: auto}
-nav {gap: clamp(1.25rem, 3vw, 2.7rem); font-weight: 650; font-size: .95rem}
+nav {gap: clamp(1.25rem, 2.4vw, 2rem); margin-right: 1rem; font-weight: 650; font-size: .95rem}
 nav a {padding-block: .5rem}
 #theme {
   cursor: pointer;
@@ -82,29 +85,40 @@ nav a {padding-block: .5rem}
 .hero {
   display: grid;
   align-items: center;
-  grid-template-columns: 55% 45%;
-  padding-block: clamp(2.4rem, 4.2vw, 4rem) clamp(3.8rem, 6.1vw, 6rem);
+  grid-template-columns: 56% 44%;
+  padding-block: clamp(1.75rem, 3vw, 3rem) clamp(3rem, 4.4vw, 4rem);
 }
 h1,h2,h3,strong {color: var(--ink)}
-h1 {margin: .85rem 0 .6rem -.055em; font-size: clamp(3rem,7.5vw,6.35rem); line-height: 1.13; font-weight: 800; letter-spacing: -.065em}
+h1 {margin: .85rem 0 .6rem -.055em; font-size: clamp(2.25rem, 5vw, 4.2rem); line-height: 1.13; font-weight: 800; letter-spacing: -.056em}
 .location {gap: .45rem; font-size: .93rem; color: var(--quiet); font-weight: 650}
 .location .icon {color: var(--blue); width: 1.23rem; height: 1.23rem}
 #clock:not(:empty) {font-variant-numeric: tabular-nums; border-left: 1px solid var(--dot); line-height: 1; margin-left: .3rem; padding-left: .8rem}
-.discipline {font-size: clamp(1.3rem, 2.05vw, 1.8rem); color: var(--blue); font-weight: 700; letter-spacing: -.04em; line-height: 1.3}
-.lead {margin-top: 1.4rem; max-width: 45ch; font-size: clamp(1.05rem,1.45vw,1.22rem); line-height: 1.65; letter-spacing: -.013em; text-wrap: pretty}
+.lead {margin-top: 1.4rem; max-width: 46ch; font-size: clamp(1.05rem,1.35vw,1.18rem); line-height: 1.65; letter-spacing: -.013em; text-wrap: pretty}
 .actions {gap: 1rem 2rem; flex-wrap: wrap; margin-top: 2rem; font-weight: 700}
 .actions a {gap: .55rem; color: var(--blue)}
 .actions a:hover, footer a:hover {text-decoration: underline; text-underline-offset: .25em}
 .actions .primary {background: #114ed7; color: white; padding: .82rem 1.28rem; border-radius: 9px; gap: .8rem}
 .primary:hover {background: #0c3bb1; text-decoration: none}
-.actions .github {color: var(--ink)}
+.jump {font-weight: 750}
+.github {
+  flex-shrink: 0;
+  gap: .5rem;
+  padding: .6rem 1.05rem;
+  font-weight: 750;
+  font-size: .925rem;
+  background: var(--ink);
+  color: var(--sky);
+  border-radius: .6rem;
+}
+.github:hover {background: var(--blue); color: var(--paper)}
+.github .icon:last-child {width: .9rem; height: .9rem}
 .github svg:first-child {width: 1.35rem; height: 1.35rem}
 .actions svg:last-child:not(:first-child), footer svg {width: 1em; height: 1em}
 .figure {display: grid; place-items: center; position: relative; isolation: isolate}
 .figure::before {
   content: "";
   position: absolute;
-  inset: -10% -9%;
+  inset: -9% -6%;
   z-index: -1;
   background: radial-gradient(circle, var(--dot) 1px, transparent 1.15px) center / 18px 18px;
   mask-image: radial-gradient(ellipse, black 35%,transparent 73%);
@@ -113,7 +127,7 @@ h1 {margin: .85rem 0 .6rem -.055em; font-size: clamp(3rem,7.5vw,6.35rem); line-h
   --x: 71%;
   --y: 61%;
   position: relative;
-  width: 88%;
+  width: 79%;
   aspect-ratio: 1;
 }
 .print, .lens::before {
@@ -165,11 +179,97 @@ section {padding-block: clamp(3rem, 5vw, 4.8rem)}
 .paper {background: var(--paper); border-block: 1px solid var(--line)}
 h2 {font-size: clamp(2rem, 3vw, 2.65rem); line-height: 1.2; font-weight: 800; letter-spacing: -.055em; margin-bottom: 2.3rem}
 h3 {font-size: 1.4rem; line-height: 1.32; font-weight: 750; letter-spacing: -.035em}
-.stories {display: grid; grid-template-columns: repeat(3, 1fr)}
-.stories a {display: flex; flex-direction: column; gap: .9rem; padding-inline: clamp(1.4rem, 2.65vw, 2.5rem)}
-.stories a:first-child {padding-left: 0}
-.stories a:last-child {padding-right: 0}
-.stories a+a {border-left: 1px solid var(--line)}
+.directory-title, .filter, .topic h3, .topic strong, .github, .evidence, .evidence a {
+  display: flex;
+  align-items: center;
+}
+.directory-title {justify-content: space-between; gap: 1.3rem; margin-bottom: 2rem}
+.directory-title h2 {margin-bottom: .5rem}
+.directory-title a {color: var(--blue); font-weight: 700}
+.directory-title a:hover, .topic h3 a:hover, .evidence a:hover {text-decoration: underline; text-underline-offset: .2em}
+.filter {
+  width: min(100%, 20rem);
+  gap: .65rem;
+  padding-inline: 1rem .45rem;
+  background: var(--sky);
+  color: var(--quiet);
+  border: 1px solid var(--dot);
+  border-radius: .65rem;
+}
+.filter:focus-within {outline: 2px solid var(--blue); outline-offset: 2px}
+.filter input {
+  width: 100%;
+  height: 3rem;
+  padding: 0;
+  border: none;
+  outline: none;
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.filter input::-webkit-search-cancel-button {display: none}
+.filter input::placeholder {color: var(--quiet); opacity: 1}
+.filter button {
+  padding: .45rem;
+  display: grid;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.matches:not(:empty) {margin: -.6rem 0 1rem; color: var(--quiet)}
+.library {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.1rem clamp(1.5rem, 3.1vw, 3rem);
+}
+.topic {scroll-margin: 2rem}
+.topic h3 {
+  gap: .75rem;
+  font-size: clamp(1.2rem,1.6vw,1.42rem);
+  padding-bottom: .9rem;
+  border-bottom: 2px solid var(--dot);
+}
+.topic:target h3 {border-color: var(--blue); color: var(--blue)}
+.topic-icon {width: 2.3rem; height: 2.3rem; flex: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none}
+.topic-icon .detail {stroke: var(--accent)}
+.topic ul {margin: 0; padding: 0; list-style: none}
+.topic li {border-bottom: 1px solid var(--line)}
+.topic li a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .3rem .55rem;
+  padding-block: 1rem;
+  line-height: 1.45;
+}
+.topic li:hover {background: var(--sky)}
+.topic li a:hover strong, .topic a:focus-visible strong {color: var(--blue)}
+.topic strong {font-size: 1.045rem; letter-spacing: -.02em; font-weight: 760; gap: .35rem}
+.topic strong svg {width: .83em; height: .83em; color: var(--blue)}
+.topic span {grid-column: 1 / -1; color: var(--text); font-size: .93rem; text-wrap: pretty}
+@media (min-width: 761px) {
+  .topic span {min-height: 2.9em}
+}
+.topic small {grid-row: 1; grid-column: 2; font-size: .75rem; color: var(--quiet); font-weight: 650; text-align: right}
+.vignette {
+  width: 100%;
+  color: var(--blue);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: radial-gradient(circle, var(--line) .8px, transparent 1px) center / 12px 12px;
+}
+.vignette .faint {stroke: var(--dot); stroke-dasharray: 3 4}
+.vignette .tint {fill: var(--line)}
+.vignette .solid {fill: var(--paper)}
+.vignette .blue {fill: currentColor}
+.vignette .marker {stroke: var(--accent); stroke-width: 2.3}
+.stories {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem)}
+.stories a {display: flex; flex-direction: column; gap: .9rem}
 .category {font-size: .92rem; font-weight: 700; gap: .6rem; color: var(--blue)}
 .category .icon:first-child {width: 1.5rem; height: 1.5rem}
 .category .icon:last-child {margin-left: auto; color: var(--quiet)}
@@ -181,21 +281,38 @@ h3 {font-size: 1.4rem; line-height: 1.32; font-weight: 750; letter-spacing: -.03
 .project-copy h3 {font-size: 2rem}
 .project-copy p {margin-top: 1rem; font-size: 1.08rem}
 .example {
-  display: grid;
-  gap: .75rem;
-  background: #112b57;
+  background: #102b59;
   color: #e5efff;
-  border-radius: 14px;
-  padding: clamp(1.4rem,2.7vw,2.2rem);
+  border: 1px solid #335582;
+  border-radius: 1rem;
+  padding: clamp(1.3rem,2.35vw,2rem);
 }
-.example:hover {background: #153970; color: white}
-.example-title {justify-content: space-between; padding-bottom: .8rem; border-bottom: 1px solid #44618e; font-weight: 700}
-.example strong {color: white; font-size: 1.15rem; line-height: 1.5; font-weight: 600}
-.finding, .trail {color: #bcd6ff; font-size: .9rem; font-weight: 650}
-.trail {flex-wrap: wrap; gap: .5rem}
-code {font-size: .84rem; padding: .12rem .4rem; background: #24477d; color: white; border-radius: 4px}
+.example-title {justify-content: space-between; gap: .6rem; flex-wrap: wrap; color: #bad4ff; font-weight: 650; font-size: .9rem}
+.example-title span:first-child {font-weight: 760; font-size: 1.1rem; color: white}
+.example ol {padding: 1.5rem 0; list-style: none; margin: 1.25rem 0; border-block: 1px solid #405f8e}
+.example li {display: grid; position: relative; align-items: center; grid-template-columns: 7.6rem auto; gap: .12rem .8rem; padding-left: 1.65rem}
+.example li+li {margin-top: 1.4rem}
+.example li:first-child::after {content: ""; position: absolute; left: .36rem; top: .75rem; height: calc(100% + 1.4rem); border-left: 1px solid #7295c8}
+.example li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .54rem;
+  z-index: 1;
+  width: .8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #84bafe;
+  box-shadow: 0 0 0 4px #1a3d72;
+}
+.example li:first-child::before {background: #ff926c}
+.example time {font-variant-numeric: tabular-nums; color: #c6defe}
+.example strong {color: white; font-size: 1.12rem}
+.evidence {flex-wrap: wrap; gap: .75rem 1.45rem}
+.evidence a {gap: .35rem; color: #d8e9ff; font-size: .925rem; font-weight: 700}
+.evidence .icon {width: 1em; height: 1em}
 .related {margin-top: 2.6rem; border-top: 1px solid var(--line)}
-.related a {display: grid; grid-template-columns: minmax(12rem, 1fr) 3fr auto; align-items: center; padding: 1.4rem 0; gap: 1rem}
+.related a {display: grid; grid-template-columns: minmax(13rem, 1fr) 3fr auto; align-items: center; padding: 1.4rem 0; gap: 1rem}
 .related .icon {color: var(--blue)}
 .related a+a, details, footer {border-top: 1px solid var(--line)}
 summary {color: var(--ink); font-weight: 650; cursor: pointer; padding: 1.2rem 0}
@@ -219,32 +336,23 @@ footer [lang] {margin-left: .45rem}
   .wrap {width: 89%}
   .hero {grid-template-columns: 57% 43%}
   .field {width: 93%}
-  .stories a {padding-inline: 1.3rem}
   .stories p {font-size: .96rem}
   #agentic-dfir, .about {gap: 5%}
   dl {gap: 1rem}
 }
 @media (max-width: 760px) {
   .wrap {width: min(88%, 35rem)}
-  header {padding-block: 1rem; gap: .8rem; flex-wrap: wrap}
-  .brand {font-size: 1.1rem}
   .brand img {width: 35px; height: 35px}
-  nav {order: 2; width: 100%; justify-content: space-between; gap: .45rem; font-size: .9rem; border-block: 1px solid var(--line)}
-  nav a {padding-block: .7rem}
   .hero, .stories, #agentic-dfir, .about {grid-template-columns: 1fr; gap: 2.2rem}
-  .hero {padding-block: 2rem 2.6rem}
-  h1 {font-size: clamp(2.8rem, 14.2vw, 5.25rem); margin-top: .6rem}
-  .discipline {font-size: clamp(1rem, 4.64vw, 1.52rem)}
   .lead {margin-top: 1.1rem; font-size: 1.03rem}
   .actions {gap: 1rem 1.35rem; font-size: .95rem; margin-top: 1.5rem}
   .actions .primary {padding: .75rem 1rem}
-  .field {width: min(80%, 19rem)}
   .figure::before {inset: -4% -6%}
   section {padding-block: 2.5rem}
   h2 {margin-bottom: 1.65rem}
   .stories {gap: 1.5rem}
-  .stories a {padding-inline: 0; gap: .65rem}
-  .stories a+a {border: none; border-top: 1px solid var(--line); padding-top: 1.5rem}
+  .stories a {gap: .65rem}
+  .stories a+a {border-top: 1px solid var(--line); padding-top: 1.5rem}
   .stories h3 {font-size: 1.38rem; text-wrap: pretty}
   .project-copy h3 {font-size: 1.6rem}
   .related {margin-top: 2rem}
@@ -255,10 +363,93 @@ footer [lang] {margin-left: .45rem}
   footer {flex-wrap: wrap}
 }
 @media (max-width: 370px) {
-  .intro .actions {gap: .9rem; font-size: .875rem}
   .actions .primary {padding-inline: .8rem}
   dl {grid-template-columns: 1fr; gap: .25rem}
   dd+dt {margin-top: .8rem}
+}
+.bio {font-size: 1.13rem; max-width: 65ch; text-wrap: pretty; margin: -1.1rem 0 2.5rem}
+.about dd p {margin-top: 0}
+.about>div:first-child dd {position: relative; padding-left: 1rem}
+.about>div:first-child dd::before {
+  content: "";
+  position: absolute;
+  left: -.5rem;
+  top: .5rem;
+  width: .6rem;
+  aspect-ratio: 1;
+  background: var(--dot);
+  border-radius: 100%;
+}
+.about>div:first-child dd:first-of-type::before {background: var(--blue)}
+.about>div:first-child dd:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -.23rem;
+  top: 1.3rem;
+  height: calc(100% + .25rem);
+  border-left: 1px solid var(--line);
+}
+#contact {border-top: 1px solid var(--line)}
+@media (max-width: 1100px) {
+  .library {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .example li {grid-template-columns: 1fr}
+  .example li+li {margin-top: .9rem}
+}
+@media (max-width: 970px) {
+  header {gap: 1rem}
+  nav {font-size: .875rem; gap: 1.05rem}
+  .brand {font-size: 1.06rem; gap: .5rem}
+  .github {padding-inline: .9rem}
+  .directory-title {align-items: start; flex-direction: column}
+  .filter {width: min(100%, 26rem)}
+}
+@media (max-width: 850px) {
+  header {padding-block: 1rem; flex-wrap: wrap; gap: .85rem}
+  nav {order: 2; margin: 0; width: 100%; justify-content: space-between; gap: .35rem; font-size: .9rem; border-block: 1px solid var(--line)}
+  nav a {padding-block: .7rem}
+}
+@media (max-width: 760px) {
+  .library {grid-template-columns: 1fr; gap: 2rem}
+  .directory-title {margin-bottom: 1.75rem}
+  .filter {width: 100%}
+  .topic li a {padding-block: .85rem}
+  .topic h3 {font-size: 1.3rem}
+  .github {font-size: .9rem; padding: .57rem .85rem; gap: .4rem}
+  .figure {grid-row: 1; grid-column: 1; align-self: start; justify-self: end; width: 27%}
+  .intro {grid-row: 1; grid-column: 1}
+  .intro h1 {max-width: 73%; margin-top: 1rem; font-size: clamp(1.45rem, 7.4vw, 3.1rem)}
+  .intro .lead {max-width: 100%}
+  .hero {gap: 0; padding-block: 1.7rem 2.3rem}
+  .hero .field {width: 100%}
+  .field::after {border-width: 1px; box-shadow: 0 0 0 2px var(--glass), inset 0 0 0 1px var(--glass)}
+  .frame {background-size: 7px 1px, 1px 7px}
+  .bio {font-size: 1.02rem; margin: -.55rem 0 1.9rem}
+}
+@media (max-width: 480px) {
+  .brand span {font-size: 1rem}
+  .brand img {width: 31px; height: 31px}
+  .github .icon:last-child {display: none}
+  .github {font-size: .845rem}
+  #theme {width: 36px; height: 36px}
+  nav {font-size: clamp(.72rem,3.36vw,.9rem)}
+  .location {font-size: .8rem}
+  .filter input {font-size: 1rem}
+  .intro .actions {gap: 1.1rem; font-size: .9rem}
+  .intro .actions a {gap: .45rem}
+}
+@media (max-width: 380px) {
+  header {gap: .48rem}
+  .brand {gap: .35rem}
+  .brand span {font-size: .91rem}
+  .github {padding-inline: .65rem}
+  .intro .actions {gap: .8rem; font-size: .8rem}
+  .intro .actions .primary {padding-inline: .7rem}
+  .topic small {font-size: .68rem}
+  .topic strong {font-size: .97rem}
+}
+@media (max-width: 370px) {
+  .about>div:first-child dd {padding-left: 0}
+  .about>div:first-child dd::before, .about>div:first-child dd::after {display: none}
 }
 @media (prefers-reduced-motion: no-preference) {
   html {scroll-behavior: smooth}
