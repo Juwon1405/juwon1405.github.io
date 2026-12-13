@@ -1,44 +1,27 @@
-# juwon1405.github.io
+# Juwon Bang
 
-Personal site of **Bang Juwon (優心 / YuShin)** — DFIR &amp; Detection Engineering, Tokyo.
+[Personal site](https://juwon1405.github.io/) for forensic case studies, technical writing and
+open-source projects.
 
-→ Live: https://juwon1405.github.io/
+## Local preview
 
-## Stack
+Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open
+[localhost](http://127.0.0.1:8000/). There is no build step.
 
-- Single-page static site. No framework, no client-side build step.
-- `index.html` ships HTML + CSS + JS inline. That's the whole thing.
-- Local `assets/` images are used for Agentic-DFIR and public YuShin Trade / YuShin Watch showcase previews.
-- Fonts via Google Fonts CDN: **Fraunces** (display serif), **Geist** (sans), **Geist Mono** (mono). `404.html` uses **Instrument Serif** + **JetBrains Mono**.
-- `.nojekyll` is kept for safety, though the deploy workflow uploads the repo as a Pages artifact directly (Jekyll is not invoked).
-- CI substitutes `__BUILD_DATE__` and `sitemap.xml`'s `<lastmod>` at deploy time.
+## Content and design
 
-## Layout
+- Edit the writing, project links and background in `index.html`.
 
-```
-.
-├── index.html      # the site
-├── 404.html        # custom error page
-├── assets/         # local preview images for showcase sections
-├── .nojekyll       # bypass jekyll
-├── robots.txt
-├── LICENSE         # MIT
-└── README.md
-```
+- `site.css` defines the responsive layout and two themes. `site.js` handles theme selection, the
+  Tokyo clock, section links and the magnifier.
 
-## Develop
+- The fingerprint in `assets/print.svg` is a synthetic illustration. The social preview is
+  `assets/juwon-bang.png`.
 
-Open `index.html` directly in a browser, or:
+- The page loads the Latin subset of Manrope locally. See the
+  [SIL Open Font License](assets/OFL.txt). The site code uses the [MIT license](LICENSE).
 
-```bash
-python3 -m http.server 8000
-# → http://localhost:8000
-```
+## Deployment
 
-## Deploy
-
-Pushing to `main` is the deploy. GitHub Pages serves from the repo root.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
+Pushing to `main` runs the [Pages workflow](.github/workflows/pages.yml), which sets the sitemap
+date and deploys the site.

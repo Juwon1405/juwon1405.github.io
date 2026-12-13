@@ -1,1127 +1,186 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Juwon Bang - DFIR, Detection, Agentic Systems</title>
-<meta name="description" content="Juwon Bang is a Tokyo-based DFIR and detection engineer building auditable agentic security systems, public DFIR tools, and private operator cockpits." />
-<meta name="author" content="Juwon Bang (Bang Juwon, YuShin)" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
-<link rel="canonical" href="https://juwon1405.github.io/" />
-
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Juwon Bang - DFIR, Detection, Agentic Systems" />
-<meta property="og:description" content="Senior DFIR specialist building architecture-first agentic systems: Agentic-DFIR, YuShin Trade, and YuShin Watch." />
-<meta property="og:url" content="https://juwon1405.github.io/" />
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/126803957?v=4" />
-<meta name="twitter:card" content="summary" />
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1116'/><text x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f6f4ee' text-anchor='middle'>J</text></svg>" />
-
-<script>
-(function(){
-  try {
-    var saved = localStorage.getItem('theme');
-    var dark = saved ? saved === 'dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  } catch(e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-})();
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,350..650,35..100&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root[data-theme="light"]{
-  --bg: #f6f4ee;
-  --surface: #fffdf7;
-  --surface-2: #ece8df;
-  --ink: #111318;
-  --text: #2c3038;
-  --muted: #646b77;
-  --soft: #9a9488;
-  --line: #ded7ca;
-  --line-strong: #c6bdad;
-  --accent: #b23a2c;
-  --accent-2: #0f766e;
-  --gold: #9b6b16;
-  --shadow: 0 18px 45px rgba(17,19,24,.10);
-}
-:root[data-theme="dark"]{
-  --bg: #0e1116;
-  --surface: #151a22;
-  --surface-2: #1d232d;
-  --ink: #f8f5ee;
-  --text: #d9d5cc;
-  --muted: #9aa3b2;
-  --soft: #5f6876;
-  --line: #252d39;
-  --line-strong: #3a4554;
-  --accent: #ff725d;
-  --accent-2: #35c2a9;
-  --gold: #d8a64f;
-  --shadow: 0 20px 55px rgba(0,0,0,.45);
-}
-:root{
-  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --serif: "Fraunces", Georgia, ui-serif, serif;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --max: 1180px;
-  --pad: clamp(20px, 4vw, 48px);
-  --radius: 8px;
-}
-*{ box-sizing: border-box }
-html{ scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
-body{
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: 0;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior: auto }
-  *,*::before,*::after{ animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important }
-}
-img{ display: block; max-width: 100% }
-a{ color: inherit; text-decoration: none }
-a:hover{ opacity: .78 }
-p{ margin: 0 }
-.wrap{ max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) }
-.muted{ color: var(--muted) }
-.mono{ font-family: var(--mono) }
-.skip-link{
-  position: absolute;
-  left: 12px;
-  top: -48px;
-  z-index: 100;
-  background: var(--ink);
-  color: var(--bg);
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-family: var(--mono);
-  font-size: 12px;
-}
-.skip-link:focus{ top: 12px }
-
-.nav{
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: color-mix(in oklab, var(--bg) 88%, transparent);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px);
-}
-.nav-inner{
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 14px var(--pad);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-}
-.brand{
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 20px;
-  letter-spacing: 0;
-}
-.brand small{
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0;
-}
-.nav-links{
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-.nav-links a.active,
-.nav-links a:hover{ color: var(--ink); opacity: 1 }
-.nav-actions{ display: flex; align-items: center; gap: 10px }
-.theme-toggle,
-.menu-toggle{
-  width: 36px;
-  height: 36px;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: transparent;
-  border-radius: 999px;
-  cursor: pointer;
-  font-family: var(--mono);
-}
-.menu-toggle{ display: none }
-.menu-toggle span,
-.menu-toggle::before,
-.menu-toggle::after{
-  content: "";
-  width: 14px;
-  height: 1px;
-  display: block;
-  background: var(--ink);
-  transition: transform .18s ease, opacity .18s ease;
-}
-.menu-toggle{ gap: 4px }
-.menu-toggle[aria-expanded="true"] span{ opacity: 0 }
-.menu-toggle[aria-expanded="true"]::before{ transform: translateY(5px) rotate(45deg) }
-.menu-toggle[aria-expanded="true"]::after{ transform: translateY(-5px) rotate(-45deg) }
-@media (max-width: 780px){
-  .menu-toggle{ display: inline-grid }
-  .nav-links{
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 65px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px var(--pad) 18px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-links.open{ display: flex }
-  .nav-links li{ border-top: 1px solid var(--line); padding: 12px 0 }
-}
-
-.hero{
-  padding: clamp(64px, 8vw, 104px) 0 54px;
-  border-bottom: 1px solid var(--line);
-}
-.hero-grid{
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(420px, .98fr);
-  gap: clamp(36px, 6vw, 72px);
-  align-items: center;
-}
-.eyebrow{
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  color: var(--accent-2);
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-.eyebrow::before{
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--accent-2);
-}
-h1,h2,h3{
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 560;
-  line-height: 1.02;
-  letter-spacing: 0;
-}
-h1{
-  max-width: 760px;
-  font-size: clamp(48px, 8vw, 92px);
-}
-h1 em,
-h2 em{ color: var(--accent); font-style: normal }
-.hero-copy{
-  max-width: 670px;
-  margin-top: 24px;
-  color: var(--text);
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.55;
-}
-.hero-actions{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-}
-.btn{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: var(--surface);
-  font-weight: 700;
-  font-size: 14px;
-}
-.btn.primary{
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-.hero-facts{
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin-top: 46px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.fact{
-  padding: 18px 18px 18px 0;
-  border-right: 1px solid var(--line);
-}
-.fact:last-child{ border-right: 0 }
-.fact strong{
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1;
-}
-.fact span{
-  display: block;
-  margin-top: 7px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.45;
-}
-.visual-stack{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "main main"
-    "trade watch";
-  gap: 12px;
-}
-.visual-card{
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.visual-card.main{ grid-area: main }
-.visual-card.trade{ grid-area: trade }
-.visual-card.watch{ grid-area: watch }
-.visual-card img{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  aspect-ratio: 16 / 8;
-}
-.visual-card.trade img,
-.visual-card.watch img{ aspect-ratio: 16 / 11 }
-.visual-caption{
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 11px;
-}
-
-.section{
-  padding: clamp(64px, 8vw, 104px) 0;
-  border-bottom: 1px solid var(--line);
-}
-.section-head{
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 58px);
-  align-items: start;
-  margin-bottom: 30px;
-}
-.section-num{
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-.section h2{
-  max-width: 820px;
-  font-size: clamp(34px, 5.5vw, 62px);
-}
-.section-lede{
-  max-width: 760px;
-  margin-top: 16px;
-  color: var(--text);
-  font-size: 18px;
-  line-height: 1.65;
-}
-
-.principles{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.principle{
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.principle .label{
-  color: var(--accent-2);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.principle h3{
-  margin-top: 16px;
-  font-size: 24px;
-}
-.principle p{
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.feature{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 28px;
-  align-items: stretch;
-}
-.feature-media{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-}
-.feature-media img{
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  object-fit: cover;
-}
-.feature-copy{
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.feature-copy h3{ font-size: clamp(30px, 4vw, 42px) }
-.feature-copy p{
-  margin-top: 16px;
-  color: var(--text);
-}
-.meta-list{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 24px 0;
-}
-.meta-item{
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-.meta-item b{
-  display: block;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-.meta-item span{
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.system-grid{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.system-card{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-.system-card img{
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-bottom: 1px solid var(--line);
-}
-.system-body{ padding: 22px }
-.system-kicker{
-  color: var(--accent-2);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.system-body h3{
-  margin-top: 10px;
-  font-size: 30px;
-}
-.system-body p{
-  margin-top: 12px;
-  color: var(--text);
-}
-.tags{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 18px;
-}
-.tags span{
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 5px 9px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-}
-.links{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-}
-.links a{ border-bottom: 1px solid var(--line-strong) }
-
-.work-table{
-  border-top: 1px solid var(--line);
-}
-.work-row{
-  display: grid;
-  grid-template-columns: 92px 1.05fr 1.7fr auto;
-  gap: 22px;
-  align-items: baseline;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-.work-row:hover{ opacity: 1 }
-.work-row .year{
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-.work-row h3{
-  font-size: 24px;
-}
-.work-row p{
-  color: var(--text);
-  font-size: 15px;
-}
-.work-row .arrow{
-  color: var(--muted);
-  font-family: var(--mono);
-}
-.badge{
-  display: inline-block;
-  margin-left: 8px;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  vertical-align: middle;
-}
-.badge.live{ color: var(--accent-2) }
-
-.proof-grid{
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 14px;
-}
-.timeline,
-.recognition{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 24px;
-}
-.timeline h3,
-.recognition h3{ font-size: 28px; margin-bottom: 12px }
-.timeline-row{
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 18px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-.timeline-row:first-of-type{ border-top: 0 }
-.timeline-row .when{
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-.timeline-row b{ display: block; color: var(--ink) }
-.timeline-row span{ display: block; margin-top: 4px; color: var(--muted); font-size: 14px }
-.rec-item{
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-.rec-item:first-of-type{ border-top: 0 }
-.rec-item b{ display: block }
-.rec-item span{
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.stack-grid{
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-.stack-col{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
-  background: var(--surface);
-}
-.stack-col h3{
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--accent-2);
-}
-.stack-col ul{
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-  color: var(--text);
-  font-size: 14px;
-}
-.stack-col li + li{ margin-top: 8px }
-
-.contact-panel{
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-}
-.contact-card{
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.contact-card span{
-  display: block;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-}
-.contact-card b{
-  display: block;
-  margin-top: 8px;
-  font-family: var(--serif);
-  font-size: 24px;
-}
-footer{
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-footer .wrap{
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.reveal{ opacity: 1 }
-
-@media (max-width: 1040px){
-  .hero-grid,
-  .feature,
-  .section-head,
-  .proof-grid{
-    grid-template-columns: 1fr;
-  }
-  .visual-stack{ max-width: 720px }
-  .stack-grid{ grid-template-columns: repeat(2, 1fr) }
-}
-@media (max-width: 720px){
-  .hero{ padding-top: 48px }
-  .hero-facts,
-  .principles,
-  .system-grid,
-  .contact-panel,
-  .stack-grid{
-    grid-template-columns: 1fr;
-  }
-  .fact{
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding-right: 0;
-  }
-  .fact:last-child{ border-bottom: 0 }
-  .visual-stack{ grid-template-columns: 1fr; grid-template-areas: "main" "trade" "watch" }
-  .work-row{
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .work-row .arrow{ display: none }
-  .timeline-row{ grid-template-columns: 1fr; gap: 6px }
-  h1{ font-size: clamp(42px, 14vw, 64px) }
-}
-</style>
-
-<noscript><style>.reveal{ opacity: 1 !important; transform: none !important }</style></noscript>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Juwon Bang",
-  "alternateName": ["Bang Juwon", "YuShin"],
-  "jobTitle": "Senior DFIR Specialist",
-  "url": "https://juwon1405.github.io/",
-  "image": "https://avatars.githubusercontent.com/u/126803957?v=4",
-  "sameAs": [
-    "https://github.com/Juwon1405",
-    "https://www.youtube.com/c/DoubleS1405"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Tokyo",
-    "addressCountry": "JP"
-  },
-  "knowsLanguage": ["ko", "ja", "en"]
-}
-</script>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juwon Bang | Digital forensics and incident response</title>
+  <meta name="description" content="Juwon Bang, a senior DFIR specialist in Tokyo. Explore forensic case studies, a book on packet analysis and open-source tools for investigating security incidents.">
+  <meta name="author" content="Juwon Bang">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1729" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://juwon1405.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juwon Bang | Digital forensics and incident response">
+  <meta property="og:description" content="Forensic case studies, packet analysis and open-source investigation tools from Tokyo.">
+  <meta property="og:url" content="https://juwon1405.github.io/">
+  <meta property="og:image" content="https://juwon1405.github.io/assets/juwon-bang.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Juwon Bang, digital forensics and incident response. An illustrated blue fingerprint under a magnifying lens.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" type="font/woff2" href="assets/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
 </head>
-<body>
-<a href="#main" class="skip-link">Skip to content</a>
-
-<nav class="nav" aria-label="Primary">
-  <div class="nav-inner">
-    <a class="brand" href="/" aria-label="Juwon Bang home">Juwon Bang <small>YuShin</small></a>
-    <ul class="nav-links" id="nav-menu">
-      <li><a href="#systems">Systems</a></li>
-      <li><a href="#agentic-dfir">Agentic-DFIR</a></li>
-      <li><a href="#private-systems">Private Systems</a></li>
-      <li><a href="#security-work">Security Work</a></li>
-      <li><a href="#proof">Proof</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" aria-pressed="false">○</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span></button>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Tokyo based DFIR and detection engineering</div>
-          <h1>Building <em>auditable</em> agentic systems.</h1>
-          <p class="hero-copy">
-            I work on incident response, detection engineering, forensic automation,
-            and operator dashboards. The common thread is simple: agents can assist,
-            but evidence, boundaries, and human review must stay visible.
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="https://github.com/Juwon1405/agentic-dfir" target="_blank" rel="noopener">View Agentic-DFIR</a>
-            <a class="btn" href="#private-systems">Explore systems</a>
-            <a class="btn" href="mailto:juwon1405.jp@gmail.com">Contact</a>
-          </div>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2.2c-3.25.71-3.94-1.38-3.94-1.38-.53-1.38-1.3-1.74-1.3-1.74-1.06-.73.08-.71.08-.71 1.18.09 1.8 1.21 1.8 1.21 1.05 1.79 2.74 1.28 3.4.98.1-.76.41-1.28.75-1.58-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.21-3.14-.13-.29-.53-1.48.11-3.09 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.65 1.61.24 2.8.12 3.09.76.82 1.21 1.86 1.21 3.14 0 4.49-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.18v3.24c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Juwon Bang home"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Juwon Bang</span></a>
+    <nav aria-label="Main">
+      <a href="#writing">Writing</a>
+      <a href="#systems">Projects</a>
+      <a href="#proof">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg class="icon light" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="icon dark" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <div class="intro">
+        <p class="location"><svg class="icon" aria-hidden="true"><use href="#location"/></svg>Tokyo, Japan <span id="clock"></span></p>
+        <h1>Juwon Bang</h1>
+        <p class="discipline">Digital forensics &amp; incident response</p>
+        <p class="lead">I investigate security incidents, design detections and build open-source tools that help analysts trace findings back to the evidence.</p>
+        <div class="actions">
+          <a class="primary" href="#writing">Read my work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="github" href="https://github.com/Juwon1405"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-
-        <div class="visual-stack reveal" aria-label="Project previews">
-          <a class="visual-card main" href="https://github.com/Juwon1405/agentic-dfir" target="_blank" rel="noopener">
-            <img src="assets/agentic-dfir-hero.png" alt="Agentic-DFIR project banner">
-            <div class="visual-caption"><span>Agentic-DFIR</span><span>public DFIR agent</span></div>
+      </div>
+      <div class="figure" aria-hidden="true">
+        <div class="field">
+          <div class="print"></div>
+          <div class="lens"></div>
+          <div class="frame"></div>
+        </div>
+      </div>
+    </div>
+    <section id="writing" class="paper">
+      <div class="wrap">
+        <h2>Selected writing</h2>
+        <div class="stories">
+          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/case-ip-kvm.md">
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5l3 3h10v12H3zM3 11h9"/><circle cx="16.5" cy="14" r="3.5"/><path d="m19 16.5 3.5 3.5"/></svg>Case study
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>What happened before the login?</h3>
+            <p>In a Windows lab case, a USB device appeared minutes before a sign-in. That detail changed the investigation.</p>
           </a>
-          <a class="visual-card trade" href="https://yushin.trade" target="_blank" rel="noopener">
-            <img src="assets/yushin-trade-live.png" alt="YuShin Trade live dashboard">
-            <div class="visual-caption"><span>YuShin Trade</span><span>live cockpit</span></div>
+          <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/threat-model.md">
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.4 5 9.4 8.5 11 3.5-1.6 8.5-5.6 8.5-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>Engineering note
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>What does read-only actually protect?</h3>
+            <p>Where a forensic agent's permissions end, what its audit log can prove and which risks remain.</p>
           </a>
-          <a class="visual-card watch" href="https://yushin.watch" target="_blank" rel="noopener">
-            <img src="assets/yushin-watch-live.png" alt="YuShin Watch live dashboard">
-            <div class="visual-caption"><span>YuShin Watch</span><span>market intelligence</span></div>
+          <a href="https://www.yes24.com/Product/Goods/83538369">
+            <div class="category">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Book in Korean
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </div>
+            <h3>Network Attack Packet Analysis for Security Practitioners</h3>
+            <p>I co-authored this guide to analyzing network traffic, from web attacks to DDoS. Freelec, 2019.</p>
           </a>
         </div>
       </div>
-
-      <div class="hero-facts reveal" aria-label="Profile facts">
-        <div class="fact"><strong>14+</strong><span>years across SOC, IR, CSIRT, infrastructure security</span></div>
-        <div class="fact"><strong>1</strong><span>technical book on packet-level attack analysis</span></div>
-        <div class="fact"><strong>6</strong><span>awards and recognitions across Korea and LINE</span></div>
-        <div class="fact"><strong>3</strong><span>agentic systems with public operator surfaces</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="systems" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">01 / Operating idea</div>
-        <div>
-          <h2>Architecture first, <em>not prompt first</em>.</h2>
-          <p class="section-lede">
-            My projects are built around deterministic execution, database-backed evidence,
-            and clear operator surfaces. The LLM layer is useful, but it is not allowed to
-            become the hidden system of record.
-          </p>
+    </section>
+    <section id="systems" class="wrap">
+      <h2>Open-source projects</h2>
+      <article id="agentic-dfir">
+        <div class="project-copy">
+          <h3>Agentic-DFIR</h3>
+          <p>I built a forensic agent that reads evidence through a set of typed, read-only tools. Each finding points to the calls that produced it, so another analyst can retrace the investigation.</p>
+          <div class="actions">
+            <a href="https://github.com/Juwon1405/agentic-dfir">View on GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/Juwon1405/agentic-dfir/blob/main/docs/architecture.md">Architecture <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
         </div>
-      </div>
-      <div class="principles reveal">
-        <article class="principle">
-          <div class="label">Evidence</div>
-          <h3>Store the decision trail</h3>
-          <p>Trades, alerts, reports, policy changes, and forensic findings should be reviewable after the fact.</p>
-        </article>
-        <article class="principle">
-          <div class="label">Boundaries</div>
-          <h3>Keep tools constrained</h3>
-          <p>Agents should call typed, scoped functions. Guardrails belong in architecture, not only in prompts.</p>
-        </article>
-        <article class="principle">
-          <div class="label">Operations</div>
-          <h3>Build for the human loop</h3>
-          <p>Dashboards, Telegram alerts, reports, and modals turn automation into an inspectable workflow.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="agentic-dfir" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">02 / Flagship</div>
-        <div>
-          <h2>Agentic-DFIR is the flagship security project.</h2>
-          <p class="section-lede">
-            An autonomous digital forensics and incident response agent. It uses a typed MCP surface,
-            read-only forensic tools, audit trails, and scored evaluation cases so the system can
-            be inspected rather than merely trusted.
-          </p>
-        </div>
-      </div>
-
-      <div class="feature reveal">
-        <a class="feature-media" href="https://github.com/Juwon1405/agentic-dfir" target="_blank" rel="noopener">
-          <img src="assets/agentic-dfir-hero.png" alt="Agentic-DFIR banner">
+        <a class="example" href="https://github.com/Juwon1405/agentic-dfir/blob/main/examples/out/ref-01/report.json">
+          <span class="example-title">Sample report <svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          <p class="finding">Finding F-013</p>
+          <strong>An IP-KVM device connected about three minutes before the operator signed in.</strong>
+          <span class="trail">Audit IDs <code>e4f5009a</code> <code>9ec86afe</code></span>
         </a>
-        <div class="feature-copy">
-          <h3>Autonomous DFIR, grounded in evidence.</h3>
-          <p>
-            Agentic-DFIR is an autonomous DFIR agent that points toward agentic SOC. It combines native
-            Python forensic functions, SIFT-style adapters, MITRE ATT&amp;CK mapping, and a reasoning
-            loop that records what it saw and why it moved.
-          </p>
-          <div class="meta-list">
-            <div class="meta-item"><b>Surface</b><span>typed MCP tools</span></div>
-            <div class="meta-item"><b>Mode</b><span>read-only analysis first</span></div>
-            <div class="meta-item"><b>Eval</b><span>ground-truth case scoring</span></div>
-            <div class="meta-item"><b>License</b><span>MIT, public repository</span></div>
-          </div>
-          <div class="links">
-            <a href="https://github.com/Juwon1405/agentic-dfir" target="_blank" rel="noopener">repository</a>
-            <a href="https://github.com/Juwon1405/agentic-dfir-collector-adapter" target="_blank" rel="noopener">collector adapter</a>
-          </div>
-        </div>
+      </article>
+      <div class="related" id="security-work">
+        <a href="https://github.com/Juwon1405/agentic-dfir-collector-adapter"><strong>Collector adapter</strong><span>Prepares Velociraptor collections for Agentic-DFIR.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Juwon1405/GitNote/blob/main/Resources/awesome-stars.md"><strong>GitNote</strong><span>My reading list of security tools and research, organized by topic.</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <section id="private-systems" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">03 / Private runtime, public showcase</div>
-        <div>
-          <h2>Personal agentic systems beyond DFIR.</h2>
-          <p class="section-lede">
-            These systems are private, but the public showcases expose the product shape:
-            live dashboards, deep-dive modals, operator reports, and the split between
-            deterministic control and LLM-assisted review.
-          </p>
-        </div>
-      </div>
-
-      <div class="system-grid reveal">
-        <article class="system-card">
-          <img src="assets/yushin-trade-live.png" alt="YuShin Trade dashboard preview">
-          <div class="system-body">
-            <div class="system-kicker">Autonomous trading cockpit</div>
-            <h3>YuShin Trade</h3>
-            <p>
-              A private Bithumb spot-market system where deterministic policy gates do the runtime work
-              and an LLM supervisor reviews database evidence, blocked entries, policy history, and market context.
-            </p>
-            <div class="tags">
-              <span>SQLite evidence</span><span>policy audit</span><span>LLM supervisor</span><span>Telegram ops</span>
-            </div>
-            <div class="links">
-              <a href="https://yushin.trade" target="_blank" rel="noopener">live dashboard</a>
-              <a href="https://github.com/Juwon1405/yushin-trade-showcase" target="_blank" rel="noopener">showcase repo</a>
-            </div>
+      <details>
+        <summary>Archived research and tools</summary>
+        <ul>
+          <li><a href="https://github.com/Juwon1405/yushin-mac-forensics-platform">macOS forensics platform</a> for searching evidence and preparing incident reports.</li>
+          <li><a href="https://github.com/Juwon1405/yushin-mac-artifact-collector">macOS artifact collector</a> for selective triage.</li>
+          <li><a href="https://github.com/Juwon1405/yushin-gendfir-rag">GenDFIR replication</a> for exploring retrieval in timeline analysis.</li>
+        </ul>
+      </details>
+    </section>
+    <section id="proof" class="paper">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="about">
+          <div>
+            <h3>Experience</h3>
+            <dl>
+              <dt>Now</dt><dd><p><strong>Senior DFIR specialist</strong><br>Incident response and detection engineering in Tokyo.</p></dd>
+              <dt>2018–2022</dt><dd><p><strong>Incident response lead</strong><br>Network forensics and DDoS defense in banking.</p></dd>
+              <dt>2016–2018</dt><dd><p><strong>Infrastructure security</strong><br>Cloud security, monitoring and event correlation.</p></dd>
+              <dt>2012–2016</dt><dd><p><strong>Security operations</strong><br>Packet analysis and security engineering.</p></dd>
+            </dl>
           </div>
-        </article>
-
-        <article class="system-card">
-          <img src="assets/yushin-watch-live.png" alt="YuShin Watch dashboard preview">
-          <div class="system-body">
-            <div class="system-kicker">Luxury watch market intelligence</div>
-            <h3>YuShin Watch</h3>
-            <p>
-              A private watch opportunity monitor that compares active listings with sold-price evidence,
-              extracts references, checks catalog context, and keeps the final purchase decision human-controlled.
-            </p>
-            <div class="tags">
-              <span>price engine</span><span>reference extraction</span><span>catalog matching</span><span>vision review</span>
-            </div>
-            <div class="links">
-              <a href="https://yushin.watch" target="_blank" rel="noopener">live dashboard</a>
-              <a href="https://github.com/Juwon1405/yushin-watch-showcase" target="_blank" rel="noopener">showcase repo</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="security-work" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">04 / Public work</div>
-        <div>
-          <h2>Security intelligence and research systems.</h2>
-          <p class="section-lede">
-            The public GitHub surface is intentionally arranged: current flagship first,
-            private agentic systems second, then archived DFIR intelligence projects that show
-            collection, evidence review, reporting, and research-backed analysis behind Agentic-DFIR.
-          </p>
-        </div>
-      </div>
-
-      <div class="work-table reveal">
-        <a class="work-row" href="https://github.com/Juwon1405/agentic-dfir" target="_blank" rel="noopener">
-          <span class="year">2026</span>
-          <h3>agentic-dfir <span class="badge live">flagship</span></h3>
-          <p>Autonomous DFIR agent with typed MCP tools, SIFT adapters, audit trails, and scored evaluation cases.</p>
-          <span class="arrow">open</span>
-        </a>
-        <a class="work-row" href="https://github.com/Juwon1405/yushin-mac-forensics-platform" target="_blank" rel="noopener">
-          <span class="year">2026</span>
-          <h3>mac forensics platform <span class="badge">archive</span></h3>
-          <p>Archived DFIR web platform for collector ZIPs, disk images, searchable evidence, and PDF incident reports.</p>
-          <span class="arrow">open</span>
-        </a>
-        <a class="work-row" href="https://github.com/Juwon1405/yushin-mac-artifact-collector" target="_blank" rel="noopener">
-          <span class="year">2026</span>
-          <h3>mac artifact collector <span class="badge">archive</span></h3>
-          <p>Archived zero-dependency macOS triage collector with modular targets and supply-chain IOC sweeps.</p>
-          <span class="arrow">open</span>
-        </a>
-        <a class="work-row" href="https://github.com/Juwon1405/yushin-gendfir-rag" target="_blank" rel="noopener">
-          <span class="year">2024</span>
-          <h3>gendfir-rag <span class="badge">archive</span></h3>
-          <p>DFIR RAG replication of Loumachi, Ghanem and Ferrag that preceded the move toward tool-grounded agentic analysis.</p>
-          <span class="arrow">open</span>
-        </a>
-        <a class="work-row" href="https://github.com/Juwon1405/agentic-dfir-collector-adapter" target="_blank" rel="noopener">
-          <span class="year">2026</span>
-          <h3>collector adapter <span class="badge">support</span></h3>
-          <p>Thin Python support module that converts Velociraptor collector output into Agentic-DFIR evidence roots.</p>
-          <span class="arrow">open</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="proof" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">05 / Background</div>
-        <div>
-          <h2>Security work before the agent era.</h2>
-          <p class="section-lede">
-            The agentic projects sit on top of practical operations: SOC monitoring, incident response,
-            DDoS defense, infrastructure security, packet analysis, and long-running community teaching.
-          </p>
-        </div>
-      </div>
-
-      <div class="proof-grid reveal">
-        <div class="timeline">
-          <h3>Experience</h3>
-          <div class="timeline-row">
-            <div class="when">Now</div>
-            <div><b>CSIRT, Detection and Response</b><span>LY Corporation / LINE, Tokyo</span></div>
-          </div>
-          <div class="timeline-row">
-            <div class="when">2018-2022</div>
-            <div><b>Incident-response lead</b><span>KB Kookmin Bank, including DDoS defense and network forensics operations</span></div>
-          </div>
-          <div class="timeline-row">
-            <div class="when">2016-2018</div>
-            <div><b>Infrastructure security</b><span>Netmarble cloud, SIEM, WAF, IDS, and a security-event correlation patent</span></div>
-          </div>
-          <div class="timeline-row">
-            <div class="when">2012-2016</div>
-            <div><b>SOC and security engineering</b><span>Naver affiliate and Hankyung iNet, packet analysis and certified security products</span></div>
+          <div>
+            <h3>Patent application and recognition</h3>
+            <dl>
+              <dt>2018</dt><dd>Patent application for <em>Security Event Correlation Analysis Apparatus</em>.</dd>
+              <dt>2017</dt><dd>Gold Prize at the Korea Open Source Software Developer Contest and fourth place at the CCE National Cyber Defense Competition.</dd>
+              <dt>2015</dt><dd>Special Prize in a bug bounty program.</dd>
+            </dl>
+            <p>Other recognition includes FIESTA and KISA security competitions and exercises.</p>
           </div>
         </div>
-
-        <div class="recognition">
-          <h3>Proof points</h3>
-          <div class="rec-item"><b>Network Attack Packet Analysis</b><span>Co-authored technical book, Freelec, 2019</span></div>
-          <div class="rec-item"><b>Korea OSS Developer Contest</b><span>Gold Prize, NIPA, 2017</span></div>
-          <div class="rec-item"><b>Security-event correlation patent</b><span>Netmarble Corp., 2018</span></div>
-          <div class="rec-item"><b>CCE, LINE Bug Bounty, FIESTA, KISA</b><span>National and industry recognitions across security competitions and response exercises</span></div>
-        </div>
+        <details id="stack">
+          <summary>Tools I use</summary>
+          <p>I work in Python, shell, SQL and TypeScript. My forensic toolkit includes SIFT, Plaso, Volatility 3, Velociraptor and KAPE. For detection and traffic analysis, I use Sigma, YARA, MITRE ATT&amp;CK, Arkime, Suricata and Splunk.</p>
+        </details>
+        <details id="private-systems">
+          <summary>Outside security</summary>
+          <ul>
+            <li><a href="https://github.com/Juwon1405/yushin-trade-showcase">YuShin Trade</a> explores trading policy review.</li>
+            <li><a href="https://github.com/Juwon1405/yushin-watch-showcase">YuShin Watch</a> compares watch listings with past sales.</li>
+          </ul>
+        </details>
       </div>
-    </div>
-  </section>
-
-  <section id="stack" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">06 / Stack</div>
-        <div>
-          <h2>The working stack is practical.</h2>
-          <p class="section-lede">
-            I care less about novelty and more about operational fit: forensic tools, detection languages,
-            data stores, typed interfaces, and deployable operator surfaces.
-          </p>
-        </div>
+    </section>
+    <section id="contact" class="wrap">
+      <h2>Get in touch</h2>
+      <p>Interested in forensic research, open-source tools or exchanging notes on incident response?</p>
+      <div class="actions">
+        <a href="mailto:juwon1405.jp@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>juwon1405.jp@gmail.com</a>
+        <a href="https://linkedin.com/in/juwon-bang-194b53252">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://www.youtube.com/c/DoubleS1405">YouTube <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://doubles1405.com">doubles1405.com <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
-      <div class="stack-grid reveal">
-        <div class="stack-col"><h3>Languages</h3><ul><li>Python</li><li>Bash / Zsh</li><li>SQL / DuckDB / KQL</li><li>TypeScript</li></ul></div>
-        <div class="stack-col"><h3>DFIR</h3><ul><li>SIFT Workstation</li><li>Plaso / log2timeline</li><li>Volatility 3</li><li>Velociraptor / KAPE</li></ul></div>
-        <div class="stack-col"><h3>Detection</h3><ul><li>MITRE ATT&amp;CK</li><li>YARA / Sigma</li><li>Arkime / Suricata</li><li>Splunk / XSOAR</li></ul></div>
-        <div class="stack-col"><h3>Agentic</h3><ul><li>MCP tools</li><li>Claude / Anthropic API</li><li>Bedrock experiments</li><li>Dashboards / Telegram ops</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-num">07 / Contact</div>
-        <div>
-          <h2>Interested in the systems?</h2>
-          <p class="section-lede">
-            Reach out for DFIR automation, agentic SOC, MCP tool design, evaluation methodology,
-            or future private beta interest in the YuShin systems.
-          </p>
-        </div>
-      </div>
-      <div class="contact-panel reveal">
-        <a class="contact-card" href="https://github.com/Juwon1405" target="_blank" rel="noopener"><span>GitHub</span><b>@Juwon1405</b></a>
-        <a class="contact-card" href="mailto:juwon1405.jp@gmail.com"><span>Email</span><b>juwon1405.jp</b></a>
-        <a class="contact-card" href="https://www.youtube.com/c/DoubleS1405" target="_blank" rel="noopener"><span>YouTube</span><b>DoubleS1405</b></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Copyright 2026 Juwon Bang. Built in Tokyo.</span>
-    <span class="mono" id="build">built __BUILD_DATE__</span>
-  </div>
-</footer>
-
-<script>
-(function(){
-  const root = document.documentElement;
-  const btn = document.getElementById('themeToggle');
-  if(!btn) return;
-  const refresh = () => {
-    const dark = (root.getAttribute('data-theme') || 'light') === 'dark';
-    btn.textContent = dark ? '●' : '○';
-    btn.setAttribute('aria-pressed', String(dark));
-    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  };
-  refresh();
-  btn.addEventListener('click', () => {
-    const next = (root.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch(e) {}
-    refresh();
-  });
-})();
-
-(function(){
-  const btn = document.getElementById('menuToggle');
-  const menu = document.getElementById('nav-menu');
-  if(!btn || !menu) return;
-  const setOpen = (open) => {
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.classList.toggle('open', open);
-  };
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (event) => {
-    if(event.target.tagName === 'A') setOpen(false);
-  });
-  document.addEventListener('keydown', (event) => {
-    if(event.key === 'Escape') setOpen(false);
-  });
-})();
-
-(function(){
-  const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const sections = links.map((link) => document.getElementById(link.getAttribute('href').slice(1))).filter(Boolean);
-  if(!sections.length) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    let current = sections[0];
-    for(const section of sections){
-      if(section.getBoundingClientRect().top <= 110) current = section;
-    }
-    links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + current.id));
-  };
-  const onScroll = () => {
-    if(!ticking){
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-
-(function(){
-  const build = document.getElementById('build');
-  if(build && build.textContent.indexOf('__BUILD_DATE__') !== -1) build.textContent = 'built locally';
-})();
-</script>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Juwon Bang <span lang="ko">방주원</span> <span lang="ja">優心</span></span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
 </body>
 </html>
