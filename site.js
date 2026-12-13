@@ -60,16 +60,43 @@ function enableResourceSearch() {
         .join(" ").toLowerCase(),
     })),
   }));
+  const compact = window.matchMedia("(max-width: 760px)");
+  for (const entry of groups) {
+    const heading = entry.group.querySelector("h3");
+    const link = heading.querySelector("a");
+    const list = entry.group.querySelector("ul");
+    const button = document.createElement("button");
+    list.id = entry.group.id + "-items";
+    button.type = "button";
+    button.setAttribute("aria-controls", list.id);
+    button.textContent = link.textContent;
+    button.hidden = true;
+    heading.append(button);
+    entry.expanded = location.hash === link.hash;
+    entry.sync = (searching) => {
+      const folding = compact.matches && !searching;
+      link.hidden = folding;
+      button.hidden = !folding;
+      list.hidden = folding && !entry.expanded;
+      button.setAttribute("aria-expanded", String(!list.hidden));
+    };
+    button.addEventListener("click", () => {
+      entry.expanded = !entry.expanded;
+      entry.sync(false);
+    });
+  }
+  compact.addEventListener("change", update);
   function update() {
     const words = lookup.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
-    for (const { group, items } of groups) {
+    for (const { group, items, sync } of groups) {
       let visible = 0;
       for (const { item, terms } of items) {
         item.hidden = !words.every((word) => terms.includes(word));
         if (!item.hidden) visible++;
       }
       group.hidden = visible === 0;
+      sync(words.length > 0);
       count += visible;
     }
     clear.hidden = !lookup.value;
@@ -89,7 +116,8 @@ function enableResourceSearch() {
   });
   window.addEventListener("hashchange", () => {
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches(".topic") && lookup.value) {
+    if (target?.matches(".topic")) {
+      groups.find(({ group }) => group === target).expanded = true;
       reset();
       target.scrollIntoView();
     }

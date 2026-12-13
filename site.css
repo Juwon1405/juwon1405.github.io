@@ -278,7 +278,37 @@ h3 {font-size: 1.4rem; line-height: 1.32; font-weight: 750; letter-spacing: -.03
 .stories a:hover h3, .stories a:hover .icon:last-child, .related a:hover strong {color: var(--blue)}
 .stories a:hover h3 {text-decoration: underline; text-underline-offset: .14em}
 #agentic-dfir, .about {display: grid; grid-template-columns: 1.1fr 1fr; gap: 8%; align-items: center}
-.project-copy h3 {font-size: 2rem}
+.project-copy h3 img {display: block; width: 100%; height: auto; border-radius: .9rem}
+.topic h3 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  padding: .65rem 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.topic h3 button::after {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  margin-right: .35rem;
+  flex: none;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+.topic h3 button[aria-expanded="true"]::after {transform: translateY(.12rem) rotate(225deg)}
+@media (max-width: 760px) {
+  .library:has(h3 button:not([hidden])) {gap: .4rem}
+  .topic h3:has(button:not([hidden])) {padding-block: .35rem; border-width: 1px}
+  .topic li:last-child {border: none}
+}
 .project-copy p {margin-top: 1rem; font-size: 1.08rem}
 .example {
   background: #102b59;
@@ -411,6 +441,9 @@ footer [lang] {margin-left: .45rem}
 @media (max-width: 760px) {
   .library {grid-template-columns: 1fr; gap: 2rem}
   .directory-title {margin-bottom: 1.75rem}
+  .directory-title p {display: grid; gap: .25rem; font-size: .94rem}
+  .directory-title p span {display: none}
+  .directory-title a {width: fit-content}
   .filter {width: 100%}
   .topic li a {padding-block: .85rem}
   .topic h3 {font-size: 1.3rem}
