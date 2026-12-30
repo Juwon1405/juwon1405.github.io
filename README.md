@@ -23,6 +23,10 @@ Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` an
 - The page loads the Latin subset of Manrope locally. See the
   [SIL Open Font License](assets/OFL.txt). The site code uses the [MIT license](LICENSE).
 
+The [KB Kookmin Bank](https://omoney.kbstar.com/quics?page=C017668) and
+[Netmarble](https://company.netmarble.com/en/company/ci) logos identify former employers.
+They remain the property of their respective owners and are excluded from the site’s MIT license.
+
 ## Deployment
 
 Pushing to `main` runs the [Pages workflow](.github/workflows/pages.yml), which sets the sitemap
