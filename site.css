@@ -353,10 +353,9 @@ details ul {padding-left: 1.3rem; margin: 0}
 details li+li {margin-top: .6rem}
 details p {max-width: 75ch}
 details a {color: var(--blue); text-decoration: underline; text-underline-offset: .2em}
-.about {align-items: start; margin-bottom: 2.5rem}
+.about {align-items: start; gap: 6%; margin-bottom: 2.5rem}
 dl {display: grid; grid-template-columns: max-content auto; gap: 1.35rem 1.5rem; margin-top: 1.6rem}
 dt {color: var(--quiet); font-variant-numeric: tabular-nums; font-size: .92rem; line-height: 1.8}
-.about p {margin-top: 1.35rem}
 #contact h2 {margin-bottom: .8rem}
 footer {justify-content: space-between; gap: 1rem; padding-block: 1.75rem; font-size: .88rem; color: var(--quiet)}
 footer a {gap: .4rem; font-weight: 650}
@@ -367,7 +366,8 @@ footer [lang] {margin-left: .45rem}
   .hero {grid-template-columns: 57% 43%}
   .field {width: 93%}
   .stories p {font-size: .96rem}
-  #agentic-dfir, .about {gap: 5%}
+  #agentic-dfir {gap: 5%}
+  .about {gap: 4%}
   dl {gap: 1rem}
 }
 @media (max-width: 760px) {
@@ -407,7 +407,24 @@ footer [lang] {margin-left: .45rem}
   margin-bottom: 2.5rem;
 }
 .portrait-intro h2 {grid-area: heading; margin: 0}
-.portrait-intro .bio {grid-area: bio; margin: 0}
+.portrait-intro .bio {grid-area: bio; margin: 0; max-width: 78ch; font-size: 1.08rem}
+.portrait-intro .bio p:first-child {
+  font-size: 1.18rem;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.portrait-intro .bio p+p {margin-top: .75rem}
+#proof .bio a, #proof .about a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--dot);
+}
+#proof .bio a:hover, #proof .about a:hover {text-decoration-color: currentColor}
+#proof details p+p {margin-top: .6rem}
 .portrait-intro img {
   grid-area: photo;
   display: block;
@@ -420,7 +437,10 @@ footer [lang] {margin-left: .45rem}
   outline-offset: 4px;
   margin-right: 5px;
 }
-.about dd p {margin-top: 0}
+.about dl {row-gap: 1.15rem}
+.about dd {text-wrap: pretty; overflow-wrap: anywhere}
+.about dd strong {line-height: 1.42; display: block}
+.about dd p {margin-top: .22rem}
 .about>div:first-child dd {position: relative; padding-left: 1rem}
 .about>div:first-child dd::before {
   content: "";
@@ -448,6 +468,10 @@ footer [lang] {margin-left: .45rem}
   .example li+li {margin-top: .9rem}
 }
 @media (max-width: 970px) {
+  .about dl {grid-template-columns: minmax(0, 1fr); gap: .38rem}
+  .about dd+dt {margin-top: .84rem}
+  .about>div:first-child dd {padding-left: 0}
+  .about>div:first-child dd::before, .about>div:first-child dd::after {display: none}
   header {gap: 1rem}
   nav {font-size: .875rem; gap: 1.05rem}
   .brand {font-size: 1.06rem; gap: .5rem}
@@ -484,6 +508,8 @@ footer [lang] {margin-left: .45rem}
     gap: 1.1rem .8rem;
     margin-bottom: 1.9rem;
   }
+  .portrait-intro .bio {font-size: 1.02rem}
+  .portrait-intro .bio p:first-child {font-size: 1.1rem; text-wrap: pretty}
   .portrait-intro img {width: 4.25rem; outline-offset: 3px; margin-right: 4px}
 }
 @media (max-width: 480px) {
@@ -507,10 +533,6 @@ footer [lang] {margin-left: .45rem}
   .intro .actions .primary {padding-inline: .7rem}
   .topic small {font-size: .68rem}
   .topic strong {font-size: .97rem}
-}
-@media (max-width: 370px) {
-  .about>div:first-child dd {padding-left: 0}
-  .about>div:first-child dd::before, .about>div:first-child dd::after {display: none}
 }
 @media (prefers-reduced-motion: no-preference) {
   html {scroll-behavior: smooth}

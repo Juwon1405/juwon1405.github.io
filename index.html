@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Juwon Bang | Digital forensics and incident response</title>
-  <meta name="description" content="Explore field notes, forensic tools and hands-on labs curated by Juwon Bang, a senior DFIR specialist in Tokyo.">
+  <meta name="description" content="Explore field notes, forensic tools and hands-on labs by Juwon Bang, a Principal Architect who leads a digital forensics and incident response team in Tokyo.">
   <meta name="author" content="Juwon Bang">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Juwon Bang, digital forensics and incident response. An illustrated blue fingerprint under a magnifying lens.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=a364df03dc">
+  <link rel="stylesheet" href="site.css?v=791d92caaf">
   <script src="site.js"></script>
 </head>
 <body id="top">
@@ -473,39 +473,65 @@
       <div class="wrap">
         <div class="portrait-intro">
           <h2>About me</h2>
-          <p class="bio">I started in packet analysis in 2012. After leading incident response in banking, I now investigate security incidents and design detections in Tokyo.</p>
+          <div class="bio">
+            <p>I’m a Principal Architect in Tokyo, where I lead a digital forensics and incident response team.</p>
+            <p>When my co-authors and I wrote our <a href="https://freelec.co.kr/book/보안-실무자를-위한-네트워크-공격-패킷-분석/">book on network attacks</a>, we included the packet captures so readers could check our work. I built <a href="https://github.com/Juwon1405/agentic-dfir">Agentic-DFIR</a> in the same spirit. Investigators can trace each finding back to the tool calls and judge whether the evidence supports it.</p>
+          </div>
           <img src="assets/juwon-bang-portrait.jpg" width="400" height="400" alt="Juwon Bang" loading="lazy" decoding="async">
         </div>
         <div class="about">
           <div>
             <h3>Experience</h3>
             <dl>
-              <dt>Now</dt><dd><p><strong>Senior DFIR specialist</strong><br>Digital forensics and detection engineering in Tokyo.</p></dd>
-              <dt>2018–2022</dt><dd><p><strong>Incident response lead</strong><br>Network forensics and DDoS defense in banking.</p></dd>
-              <dt>2016–2018</dt><dd><p><strong>Infrastructure security</strong><br>Cloud security, monitoring and event correlation.</p></dd>
-              <dt>2012–2016</dt><dd><p><strong>Security operations</strong><br>Packet analysis and security engineering.</p></dd>
+              <dt>2022–present</dt>
+              <dd><strong>Digital forensics &amp; detection engineering</strong>
+                <p>I design detection and response systems and investigate incidents across networks and endpoints. My recent work includes a technical article on <a href="https://techblog.lycorp.co.jp/en/20261230a">verifying an AI agent’s findings</a>.</p>
+              </dd>
+              <dt>2018–2022</dt>
+              <dd><strong>Incident response lead, banking</strong>
+                <p>I led incident response for a bank and supported its overseas branches and subsidiaries. My focus was network forensics and DDoS mitigation.</p>
+              </dd>
+              <dt>2016–2018</dt>
+              <dd><strong>Infrastructure security engineer</strong>
+                <p>I investigated incidents, worked on cloud security and DDoS defense, and contributed to a patent application on event correlation.</p>
+              </dd>
+              <dt>2012–2016</dt>
+              <dd><strong>Security operations</strong>
+                <p>I began by analyzing packet captures to investigate alerts and reconstruct network activity.</p>
+              </dd>
             </dl>
           </div>
           <div>
-            <h3>Patent application &amp; awards</h3>
+            <h3>Selected work &amp; recognition</h3>
             <dl>
-              <dt>2018</dt><dd>Patent application for <em>Security Event Correlation Analysis Apparatus</em>.</dd>
-              <dt>2017</dt><dd>Gold Prize at the Korea Open Source Software Developer Contest and fourth place at the CCE National Cyber Defense Competition.</dd>
-              <dt>2015</dt><dd>Special Prize in a bug bounty program.</dd>
+              <dt>2020</dt>
+              <dd><strong>FIESTA, financial institutions division</strong>
+                <p>My team earned a commendation for threat analysis, one of three awards in a field of 38 teams.</p>
+              </dd>
+              <dt>2019</dt>
+              <dd><strong><a href="https://freelec.co.kr/book/보안-실무자를-위한-네트워크-공격-패킷-분석/">Network Attack Packet Analysis for Security Practitioners</a></strong>
+                <p>I co-authored this Korean-language guide. It was a 2020 Sejong Books selection in the academic category.</p>
+              </dd>
+              <dt>2019</dt>
+              <dd><p>The Korea Internet &amp; Security Agency (KISA) recognized our bank for its performance in a national cyber incident response exercise.</p></dd>
+              <dt>2018</dt>
+              <dd><p>Patent application for <em>Security Event Correlation Analysis Apparatus</em>.</p></dd>
+              <dt>2017</dt>
+              <dd><p>Gold Prize, Korea Open Source Software Developer Contest.</p><p>Fourth place, CCE National Cyber Defense Competition.</p></dd>
+              <dt>2015</dt>
+              <dd><p>Special Prize for vulnerability disclosure in a bug bounty program.</p></dd>
             </dl>
-            <p>Other recognition includes FIESTA and KISA security competitions and exercises.</p>
           </div>
         </div>
         <details id="stack">
           <summary>Tools I use</summary>
-          <p>I work in Python, shell, SQL and TypeScript. My forensic toolkit includes SIFT, Plaso, Volatility 3, Velociraptor and KAPE. For detection and traffic analysis, I use Sigma, YARA, MITRE ATT&amp;CK, Arkime, Suricata and Splunk.</p>
+          <p><strong>Forensics</strong><br>SIFT, Plaso, Volatility 3, Velociraptor and KAPE</p>
+          <p><strong>Network analysis and detection</strong><br>Arkime, Suricata, Splunk, Sigma and MITRE ATT&amp;CK</p>
+          <p><strong>Programming and data analysis</strong><br>Python, shell, SQL and TypeScript</p>
         </details>
         <details id="private-systems">
           <summary>Outside security</summary>
-          <ul>
-            <li><a href="https://github.com/Juwon1405/yushin-trade-showcase">YuShin Trade</a> explores trading policy review.</li>
-            <li><a href="https://github.com/Juwon1405/yushin-watch-showcase">YuShin Watch</a> compares watch listings with past sales.</li>
-          </ul>
+          <p>I built <a href="https://github.com/Juwon1405/yushin-trade-showcase">YuShin Trade</a> to review trading rules and <a href="https://github.com/Juwon1405/yushin-watch-showcase">YuShin Watch</a> to compare watch listings with recent sales of the same reference.</p>
         </details>
       </div>
     </section>
