@@ -398,6 +398,28 @@ footer [lang] {margin-left: .45rem}
   dd+dt {margin-top: .8rem}
 }
 .bio {font-size: 1.13rem; max-width: 65ch; text-wrap: pretty; margin: -1.1rem 0 2.5rem}
+.portrait-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "heading photo" "bio photo";
+  align-items: center;
+  gap: 1.2rem 2rem;
+  margin-bottom: 2.5rem;
+}
+.portrait-intro h2 {grid-area: heading; margin: 0}
+.portrait-intro .bio {grid-area: bio; margin: 0}
+.portrait-intro img {
+  grid-area: photo;
+  display: block;
+  width: 8rem;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+  margin-right: 5px;
+}
 .about dd p {margin-top: 0}
 .about>div:first-child dd {position: relative; padding-left: 1rem}
 .about>div:first-child dd::before {
@@ -457,6 +479,12 @@ footer [lang] {margin-left: .45rem}
   .field::after {border-width: 1px; box-shadow: 0 0 0 2px var(--glass), inset 0 0 0 1px var(--glass)}
   .frame {background-size: 7px 1px, 1px 7px}
   .bio {font-size: 1.02rem; margin: -.55rem 0 1.9rem}
+  .portrait-intro {
+    grid-template-areas: "heading photo" "bio bio";
+    gap: 1.1rem .8rem;
+    margin-bottom: 1.9rem;
+  }
+  .portrait-intro img {width: 4.25rem; outline-offset: 3px; margin-right: 4px}
 }
 @media (max-width: 480px) {
   .brand span {font-size: 1rem}
